@@ -1,0 +1,54 @@
+{
+  "_readme": "Copy this file to config.json (next to the .exe, or the repo root when running from source) and change only what you need. Every key is optional: missing keys use the defaults shown here. Keys starting with '_' are comments. Paths accept {DESKTOP}, %ENV_VARS% and ~; relative paths are resolved against this file's folder.",
+
+  "output_folder": "{DESKTOP}\\Deliverables",
+  "overwrite_existing_files": true,
+
+  "_part_code_regex": "Part name rule: a regular expression that tells manufactured parts from fasteners by file name (checked from the start, case-insensitive). Empty = every part. In the window, parts that do not match start unticked in the review list; in the console they are left out. Example: ^PRJ\\d{3}\\.P\\d{3}\\.SLDPRT$",
+  "part_code_regex": "",
+
+  "_export_name_pattern": "Deliverable file name without extension. {filename} = part file name; {Property} = custom property; {A|B} = first non-empty; {Property:DEFAULT} = fallback. Example: {filename} [{Description}]_{Revision:R00}",
+  "export_name_pattern": "{filename}",
+
+  "exports": {
+    "step": true,
+    "stl": true,
+    "pdf": true,
+    "dxf": true
+  },
+
+  "classification": {
+    "_property_file": "Optional SolidWorks Property Tab Builder file (.prtprp). When a folder level is a drop-down list in this file, folders are numbered in list order (1.Plastic, 2.Metal, ...). Without it, numbers are assigned automatically in order of appearance.",
+    "property_file": "",
+
+    "_folder_levels": "Custom properties that define the output sub-folders, in order. Example: [\"Material Type\", \"Manufacturing Process\"] -> <output>/1.Metal/2.Laser Cut/. Empty = everything in output_folder.",
+    "folder_levels": [],
+
+    "_undefined_folder": "Folder used when a part has no value for a level.",
+    "undefined_folder": "Undefined"
+  },
+
+  "dxf": {
+    "_export_if_sheet_metal": "Export the flat pattern DXF of every part that has sheet metal features.",
+    "export_if_sheet_metal": true,
+
+    "_rule": "Optional extra trigger based on a custom property. Example: {\"property\": \"Manufacturing Process\", \"values\": [\"Laser Cut\", \"Waterjet\"]}",
+    "rule": null
+  },
+
+  "macros": {
+    "_folder": "Folder holding the STL/DXF .swp macros. Relative paths are looked up next to this file first, then next to the program.",
+    "folder": "macros",
+    "stl": "ExportSTL.swp",
+    "dxf": "ExportDXF.swp"
+  },
+
+  "branding": {
+    "_branding": "Optional. Logo/icon must be PNG or GIF (without icon_path the built-in icon is used). Colors: background, surface, raised, text, heading, muted, border, header, header_text, header_muted, accent, accent_hover, accent_text, selection, warning, warning_text, danger, danger_bg.",
+    "app_title": "SW Deliverables Exporter",
+    "logo_path": "",
+    "icon_path": "",
+    "font_family": "",
+    "colors": {}
+  }
+}
